@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON AURELIA — Bespoke Architectural Real Estate</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            bg: 'var(--bg)',
+            surface: 'var(--surface)',
+            'gold-primary': 'var(--gold-primary)',
+            'gold-highlight': 'var(--gold-highlight)',
+            ink: 'var(--text)',
+            muted: 'var(--muted)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       CSS CUSTOM PROPERTIES — DEFAULT: OBSIDIAN & BRUSHED GOLD
+       ========================================================= */
+    :root {
+      --bg: #0B0B0C;
+      --bg-glass: rgba(11, 11, 12, 0.88);
+      --surface: #161618;
+      --gold-primary: #C8A96A;
+      --gold-highlight: #E2C992;
+      --text: #F4F1EA;
+      --muted: #9A9589;
+      --border-hairline: rgba(200, 169, 106, 0.22);
+      --btn-ink: #0B0B0C;
+      --modal-backdrop: rgba(8, 8, 9, 0.82);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.45s ease, color 0.45s ease;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Smooth palette transitions across all structural elements */
+    .theme-transition {
+      transition: background-color 0.45s ease,
+                  border-color 0.45s ease,
+                  color 0.45s ease,
+                  box-shadow 0.45s ease;
+    }
+
+    .hairline-border {
+      border-color: var(--border-hairline);
+    }
+
+    /* Metallic Gold Foil Accents (80/15/5 Rule) */
+    .gold-foil-bg {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-highlight) 50%, var(--gold-primary) 100%);
+      color: var(--btn-ink);
+      transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gold-foil-bg:hover {
+      opacity: 0.92;
+      box-shadow: 0 8px 28px -8px var(--gold-primary);
+    }
+
+    .gold-foil-line {
+      background: linear-gradient(90deg, var(--gold-primary) 0%, var(--gold-highlight) 50%, var(--gold-primary) 100%);
+    }
+
+    /* Editorial image zoom */
+    .editorial-img {
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
+    }
+
+    .group:hover .editorial-img {
+      transform: scale(1.045);
+    }
+
+    /* Hero crossfade */
+    .hero-fade {
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Minimalist Bottom-Bordered Form Inputs */
+    .editorial-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--text);
+      padding: 0.85rem 0;
+      width: 100%;
+      font-size: 0.9375rem;
+      font-weight: 300;
+      transition: border-color 0.3s ease, color 0.45s ease;
+      outline: none;
+      border-radius: 0;
+    }
+
+    .editorial-input:focus {
+      border-bottom-color: var(--gold-primary);
+    }
+
+    .editorial-input::placeholder {
+      color: var(--muted);
+      opacity: 0.72;
+    }
+
+    select.editorial-input option {
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    /* Date picker icon adaptability */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: opacity(0.65);
+      cursor: pointer;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold-primary);
+      border-radius: 999px;
+    }
+
+    /* Fallback architectural surface for images */
+    .img-fallback {
+      background: radial-gradient(circle at 30% 25%, var(--surface) 0%, var(--bg) 85%);
+    }
+
+    /* Glass surfaces that adapt to light & dark themes */
+    .glass-bar {
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .modal-backdrop {
+      background-color: var(--modal-backdrop);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+
+<body class="selection:bg-[var(--gold-primary)] selection:text-[var(--btn-ink)]">
+
+  <!-- =========================================================
+       1. MINIMALIST TOP NAVIGATION
+       ========================================================= -->
+  <header
+    id="main-header"
+    class="fixed top-0 left-0 right-0 z-40 theme-transition border-b border-transparent"
+  >
+    <div class="max-w-[1440px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="w-2 h-2 rounded-full gold-foil-bg transition-transform duration-300 group-hover:scale-125"></span>
+        <span class="font-serif text-xl md:text-2xl tracking-[0.26em] font-normal text-ink uppercase">
+          Maison Aurelia
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-10 text-[11px] uppercase tracking-[0.22em] text-muted">
+        <a href="#residences" class="hover:text-ink transition-colors duration-300">Residences</a>
+        <a href="#journal" class="hover:text-ink transition-colors duration-300">The Journal</a>
+        <a href="#advisory" class="hover:text-ink transition-colors duration-300">Advisory</a>
+        <a href="#viewing" class="hover:text-ink transition-colors duration-300">Private Viewing</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-4">
+        <a
+          href="#viewing"
+          class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 text-[11px] uppercase tracking-[0.22em] text-ink border hairline-border hover:border-[var(--gold-primary)] hover:text-[var(--gold-primary)] transition-all duration-300 rounded-sm"
+        >
+          Request Dossier
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          aria-label="Toggle Menu"
+          class="md:hidden p-2 text-ink hover:text-[var(--gold-primary)] transition-colors"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden bg-bg border-b hairline-border px-6 py-8 space-y-6 theme-transition"
+    >
+      <div class="flex flex-col space-y-5 text-xs uppercase tracking-[0.22em] text-muted">
+        <a href="#residences" class="mobile-nav-link hover:text-ink">Residences</a>
+        <a href="#journal" class="mobile-nav-link hover:text-ink">The Journal</a>
+        <a href="#advisory" class="mobile-nav-link hover:text-ink">Advisory</a>
+        <a href="#viewing" class="mobile-nav-link hover:text-ink">Private Viewing</a>
+      </div>
+      <a
+        href="#viewing"
+        class="mobile-nav-link inline-block w-full text-center py-3 text-[11px] uppercase tracking-[0.22em] text-ink border hairline-border rounded-sm"
+      >
+        Request Dossier
+      </a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. 50/50 SPLIT-SCREEN ARCHITECTURAL HERO (FULL VIEWPORT)
+       ========================================================= -->
+  <section class="relative min-h-screen w-full grid grid-cols-1 lg:grid-cols-2 pt-20 lg:pt-0">
+    <!-- Left Panel: Editorial Typography & Residence Selector -->
+    <div class="flex flex-col justify-between px-6 sm:px-12 lg:px-16 xl:px-24 py-14 lg:pt-32 lg:pb-16 bg-bg theme-transition border-b lg:border-b-0 lg:border-r hairline-border">
+      <div class="my-auto max-w-xl">
+        <!-- Eyebrow -->
+        <div class="flex items-center gap-3 mb-6">
+          <span class="h-[1px] w-9 gold-foil-line"></span>
+          <p class="text-[11px] uppercase tracking-[0.28em] text-gold-primary font-medium">
+            Private Collection &bull; Autumn 2026
+          </p>
+        </div>
+
+        <!-- Dynamic Hero Residence Copy -->
+        <div id="hero-text-container" class="hero-fade">
+          <p id="hero-location" class="text-xs uppercase tracking-[0.24em] text-muted mb-3">
+            Lake Como, Italy
+          </p>
+          <h1 id="hero-title" class="font-serif text-5xl sm:text-6xl xl:text-[4.35rem] leading-[1.06] font-light text-ink mb-6">
+            Villa Aurelia
+          </h1>
+          <p id="hero-desc" class="text-sm sm:text-[15px] leading-relaxed text-muted font-light mb-9 max-w-md">
+            A travertine and brushed-brass lakeside sanctuary suspended above cypress terraces with a private Riva boathouse.
+          </p>
+
+          <!-- Primary CTA & Offering Price -->
+          <div class="flex flex-wrap items-center gap-6 sm:gap-9 pt-1">
+            <button
+              id="hero-dossier-btn"
+              class="px-8 py-3.5 gold-foil-bg text-[11px] uppercase tracking-[0.24em] font-medium rounded-sm"
+            >
+              Inspect Dossier
+            </button>
+            <div>
+              <span class="block text-[10px] uppercase tracking-[0.22em] text-muted mb-0.5">Offering Price</span>
+              <span id="hero-price" class="font-serif text-2xl sm:text-[1.75rem] text-ink tracking-wide font-normal">&euro;32,000,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Interactive 01 / 02 / 03 / 04 Selector with Gold Progress Lines -->
+      <div class="pt-12 mt-10 border-t hairline-border flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-6 sm:gap-8" id="hero-switcher" role="tablist" aria-label="Featured Residences">
+          <!-- Populated by JS -->
+        </div>
+        <span class="text-[10px] uppercase tracking-[0.22em] text-muted hidden sm:inline">
+          Curated Portfolio
+        </span>
+      </div>
+    </div>
+
+    <!-- Right Panel: Full-Bleed Architectural Photography -->
+    <div class="relative min-h-[58vh] lg:min-h-screen w-full overflow-hidden img-fallback">
+      <img
+        id="hero-image"
+        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85"
+        alt="Villa Aurelia"
+        class="w-full h-full object-cover hero-fade"
+        onerror="this.style.opacity='0'"
+      />
+      <!-- Subtle Architectural Vignette -->
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="background: linear-gradient(180deg, rgba(11,11,12,0.18) 0%, rgba(11,11,12,0.04) 48%, rgba(11,11,12,0.68) 100%);"
+      ></div>
+
+      <!-- Floating Architectural Spec Strip -->
+      <div
+        id="hero-meta-box"
+        class="absolute bottom-6 left-6 right-6 sm:left-auto sm:bottom-10 sm:right-10 glass-bar border hairline-border px-6 py-4 rounded-sm hero-fade theme-transition"
+      >
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6">
+          <div>
+            <span class="block text-[9px] uppercase tracking-[0.22em] text-gold-primary mb-1">Area</span>
+            <span id="hero-sqft" class="text-xs sm:text-sm text-ink tracking-wider font-light">12,600 Sq Ft</span>
+          </div>
+          <div class="sm:border-l hairline-border sm:pl-5">
+            <span class="block text-[9px] uppercase tracking-[0.22em] text-gold-primary mb-1">Beds</span>
+            <span id="hero-beds" class="text-xs sm:text-sm text-ink tracking-wider font-light">7 Suites</span>
+          </div>
+          <div class="sm:border-l hairline-border sm:pl-5">
+            <span class="block text-[9px] uppercase tracking-[0.22em] text-gold-primary mb-1">Architect</span>
+            <span id="hero-architect" class="text-xs sm:text-sm text-ink tracking-wider font-light">Studio Bellini</span>
+          </div>
+          <div class="sm:border-l hairline-border sm:pl-5">
+            <span class="block text-[9px] uppercase tracking-[0.22em] text-gold-primary mb-1">Year</span>
+            <span id="hero-year" class="text-xs sm:text-sm text-ink tracking-wider font-light">2025</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. EDITORIAL PHILOSOPHY STRIP
+       ========================================================= -->
+  <section id="advisory" class="bg-surface border-y hairline-border theme-transition">
+    <div class="max-w-[1360px] mx-auto px-6 md:px-12 py-20 md:py-28">
+      <div class="max-w-3xl mx-auto text-center mb-16">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-gold-primary mb-5">
+          The Maison Aurelia Ethos
+        </p>
+        <blockquote class="font-serif italic text-3xl sm:text-4xl md:text-[2.6rem] leading-[1.28] font-light text-ink">
+          &ldquo;True luxury is measured in proportion, natural light, and the quiet permanence of noble materials.&rdquo;
+        </blockquote>
+      </div>
+
+      <!-- 3-Column Metrics & Heritage Bar -->
+      <div class="grid grid-cols-1 md:grid-cols-3 border-t hairline-border pt-12">
+        <div class="py-6 md:py-2 md:px-8 text-center">
+          <p class="font-serif text-4xl sm:text-5xl font-light text-ink mb-2">$2.1B+</p>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-gold-primary mb-2">Private Off-Market Portfolio</p>
+          <p class="text-xs text-muted font-light leading-relaxed max-w-xs mx-auto">
+            Discreet representation of trophy estates and architectural landmarks never listed publicly.
+          </p>
+        </div>
+
+        <div class="py-6 md:py-2 md:px-8 text-center border-t md:border-t-0 md:border-l hairline-border">
+          <p class="font-serif text-4xl sm:text-5xl font-light text-ink mb-2">24</p>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-gold-primary mb-2">Bespoke Architectural Curation</p>
+          <p class="text-xs text-muted font-light leading-relaxed max-w-xs mx-auto">
+            Every residence is vetted by our architectural historians for pedigree, craft, and siting.
+          </p>
+        </div>
+
+        <div class="py-6 md:py-2 md:px-8 text-center border-t md:border-t-0 md:border-l hairline-border">
+          <p class="font-serif text-4xl sm:text-5xl font-light text-ink mb-2">6 Cities</p>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-gold-primary mb-2">Global Advisory</p>
+          <p class="text-xs text-muted font-light leading-relaxed max-w-xs mx-auto">
+            Private client desks in Milan, London, Geneva, New York, Beverly Hills, and Tokyo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. CURATED RESIDENCES LOOKBOOK (ALTERNATING 60/40)
+       ========================================================= -->
+  <section id="residences" class="py-24 md:py-32 bg-bg theme-transition">
+    <div class="max-w-[1360px] mx-auto px-6 md:px-12">
+      <!-- Section Header + Category Filter Pills -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 mb-14 border-b hairline-border">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.28em] text-gold-primary mb-3">
+            Acquisition Lookbook
+          </p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-light text-ink">
+            Curated Residences
+          </h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3" id="filter-bar">
+          <button
+            data-filter="All"
+            class="filter-btn px-4 py-2 text-[10px] uppercase tracking-[0.22em] rounded-full border border-[var(--gold-primary)] gold-foil-bg font-medium transition-all"
+          >
+            All Residences
+          </button>
+          <button
+            data-filter="Private Villas"
+            class="filter-btn px-4 py-2 text-[10px] uppercase tracking-[0.22em] rounded-full border hairline-border text-muted hover:text-ink hover:border-[var(--gold-primary)] transition-all"
+          >
+            Private Villas
+          </button>
+          <button
+            data-filter="Penthouses"
+            class="filter-btn px-4 py-2 text-[10px] uppercase tracking-[0.22em] rounded-full border hairline-border text-muted hover:text-ink hover:border-[var(--gold-primary)] transition-all"
+          >
+            Penthouses
+          </button>
+          <button
+            data-filter="Coastal Estates"
+            class="filter-btn px-4 py-2 text-[10px] uppercase tracking-[0.22em] rounded-full border hairline-border text-muted hover:text-ink hover:border-[var(--gold-primary)] transition-all"
+          >
+            Coastal Estates
+          </button>
+        </div>
+      </div>
+
+      <!-- Alternating 60/40 Editorial Grid -->
+      <div id="residences-grid" class="grid grid-cols-1 md:grid-cols-12 gap-x-8 lg:gap-x-10 gap-y-16">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. THE JOURNAL — ARCHITECTURAL MONOGRAPHS
+       ========================================================= -->
+  <section id="journal" class="py-24 md:py-28 bg-surface border-y hairline-border theme-transition">
+    <div class="max-w-[1360px] mx-auto px-6 md:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.28em] text-gold-primary mb-3">
+            The Journal
+          </p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-light text-ink">
+            Studies in Noble Materials
+          </h2>
+        </div>
+        <p class="text-sm text-muted font-light max-w-md leading-relaxed">
+          Essays from our architectural directors on travertine, burnished brass, and the quiet restraint of contemporary residential design.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+        <!-- Monograph 01 -->
+        <article class="group">
+          <div class="aspect-[4/3] overflow-hidden mb-5 img-fallback border hairline-border rounded-sm">
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80"
+              alt="Monolithic Stone & Light"
+              class="w-full h-full object-cover editorial-img"
+              onerror="this.style.opacity='0'"
+            />
+          </div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-gold-primary mb-2">Issue 14 &bull; Materiality</p>
+          <h3 class="font-serif text-2xl text-ink font-light mb-2.5 group-hover:text-gold-primary transition-colors">
+            The Geometry of Honed Travertine
+          </h3>
+          <p class="text-sm text-muted font-light leading-relaxed">
+            How unpolished Roman stone absorbs afternoon light to create serene, gallery-grade domestic interiors.
+          </p>
+        </article>
+
+        <!-- Monograph 02 -->
+        <article class="group">
+          <div class="aspect-[4/3] overflow-hidden mb-5 img-fallback border hairline-border rounded-sm">
+            <img
+              src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=80"
+              alt="Brushed Brass Hardware"
+              class="w-full h-full object-cover editorial-img"
+              onerror="this.style.opacity='0'"
+            />
+          </div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-gold-primary mb-2">Issue 13 &bull; Craftsmanship</p>
+          <h3 class="font-serif text-2xl text-ink font-light mb-2.5 group-hover:text-gold-primary transition-colors">
+            Living Brass &amp; Quiet Patina
+          </h3>
+          <p class="text-sm text-muted font-light leading-relaxed">
+            Why unlacquered champagne brass and bronze architectural reveals age with unmatched warmth.
+          </p>
+        </article>
+
+        <!-- Monograph 03 -->
+        <article class="group">
+          <div class="aspect-[4/3] overflow-hidden mb-5 img-fallback border hairline-border rounded-sm">
+            <img
+              src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80"
+              alt="Landscape Integration"
+              class="w-full h-full object-cover editorial-img"
+              onerror="this.style.opacity='0'"
+            />
+          </div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-gold-primary mb-2">Issue 12 &bull; Landscape</p>
+          <h3 class="font-serif text-2xl text-ink font-light mb-2.5 group-hover:text-gold-primary transition-colors">
+            Designing for Horizon &amp; Shadow
+          </h3>
+          <p class="text-sm text-muted font-light leading-relaxed">
+            Cantilevered eaves and reflecting pools that dissolve the threshold between interior sanctuary and nature.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. PRIVATE ADVISORY & VIEWING INQUIRY FORM
+       ========================================================= -->
+  <section id="viewing" class="py-24 md:py-32 bg-bg theme-transition">
+    <div class="max-w-[1360px] mx-auto px-6 md:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20">
+        <!-- Left Column: Advisory Details -->
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.28em] text-gold-primary mb-4">
+              Private Viewing
+            </p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-light text-ink leading-tight mb-6">
+              Schedule a Private Architectural Walkthrough
+            </h2>
+            <p class="text-sm text-muted font-light leading-relaxed mb-12 max-w-md">
+              Our senior partners arrange confidential on-site viewings, architectural dossier briefings, and bespoke acquisition representation worldwide.
+            </p>
+          </div>
+
+          <div class="space-y-7 border-t hairline-border pt-10 text-sm">
+            <div>
+              <span class="block text-[10px] uppercase tracking-[0.24em] text-gold-primary mb-1.5">
+                Flagship Salon
+              </span>
+              <p class="text-ink font-light">Via Montenapoleone 18, Piano Nobile</p>
+              <p class="text-muted font-light">Milan &bull; London &bull; Geneva &bull; Beverly Hills</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <span class="block text-[10px] uppercase tracking-[0.24em] text-gold-primary mb-1.5">
+                  Direct Desk
+                </span>
+                <p class="text-ink font-light">+39 02 5550 1940</p>
+                <p class="text-muted font-light">private@maisonaurelia.com</p>
+              </div>
+              <div>
+                <span class="block text-[10px] uppercase tracking-[0.24em] text-gold-primary mb-1.5">
+                  Consultation
+                </span>
+                <p class="text-ink font-light">Monday &ndash; Saturday</p>
+                <p class="text-muted font-light">By Private Appointment</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Minimalist Bottom-Bordered Inquiry Form -->
+        <div class="lg:col-span-7 bg-surface border hairline-border p-8 sm:p-12 rounded-sm theme-transition">
+          <form id="inquiry-form" class="space-y-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div>
+                <label for="client-name" class="block text-[10px] uppercase tracking-[0.24em] text-muted mb-1">
+                  Full Name *
+                </label>
+                <input
+                  id="client-name"
+                  type="text"
+                  required
+                  placeholder="e.g. Elena Rostova"
+                  class="editorial-input"
+                />
+              </div>
+              <div>
+                <label for="client-email" class="block text-[10px] uppercase tracking-[0.24em] text-muted mb-1">
+                  Email Address *
+                </label>
+                <input
+                  id="client-email"
+                  type="email"
+                  required
+                  placeholder="elena@rostovagroup.ch"
+                  class="editorial-input"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div>
+                <label for="preferred-residence" class="block text-[10px] uppercase tracking-[0.24em] text-muted mb-1">
+                  Residence of Interest
+                </label>
+                <select id="preferred-residence" class="editorial-input cursor-pointer">
+                  <option value="General Portfolio Briefing">General Portfolio Briefing</option>
+                  <option value="Villa Aurelia — Lake Como">Villa Aurelia &mdash; Lake Como (&euro;32.0M)</option>
+                  <option value="The Alabaster House — Beverly Hills">The Alabaster House &mdash; Beverly Hills ($29.5M)</option>
+                  <option value="Penthouse No. 04 — Mayfair, London">Penthouse No. 04 &mdash; Mayfair, London (&pound;24.0M)</option>
+                  <option value="Cap Ferrat Pavilion — French Riviera">Cap Ferrat Pavilion &mdash; French Riviera (&euro;38.5M)</option>
+                  <option value="The Gilt Loft — Tribeca, New York">The Gilt Loft &mdash; Tribeca, New York ($21.8M)</option>
+                  <option value="Villa Solis — Mallorca, Spain">Villa Solis &mdash; Mallorca, Spain (&euro;18.9M)</option>
+                </select>
+              </div>
+              <div>
+                <label for="preferred-date" class="block text-[10px] uppercase tracking-[0.24em] text-muted mb-1">
+                  Preferred Date
+                </label>
+                <input
+                  id="preferred-date"
+                  type="date"
+                  class="editorial-input"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="client-message" class="block text-[10px] uppercase tracking-[0.24em] text-muted mb-1">
+                Private Notes
+              </label>
+              <textarea
+                id="client-message"
+                rows="3"
+                placeholder="Share preferred viewing arrangements, helicopter transfer requests, or portfolio criteria..."
+                class="editorial-input resize-none"
+              ></textarea>
+            </div>
+
+            <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p class="text-[11px] text-muted font-light">
+                All inquiries are held in strict confidence under private client NDA.
+              </p>
+              <button
+                type="submit"
+                class="px-9 py-3.5 gold-foil-bg text-[11px] uppercase tracking-[0.24em] font-medium rounded-sm whitespace-nowrap"
+              >
+                Schedule Viewing
+              </button>
+            </div>
+          </form>
+
+          <!-- Interactive Confirmation State -->
+          <div id="inquiry-confirmation" class="hidden py-12 text-center space-y-5">
+            <div class="w-12 h-12 mx-auto rounded-full border border-[var(--gold-primary)] flex items-center justify-center text-gold-primary">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </div>
+            <p class="text-[11px] uppercase tracking-[0.28em] text-gold-primary">
+              Private Viewing Requested
+            </p>
+            <h3 class="font-serif text-3xl text-ink font-light">
+              Thank you, <span id="confirm-name">Client</span>.
+            </h3>
+            <p class="text-sm text-muted font-light max-w-md mx-auto leading-relaxed">
+              Your senior Maison Aurelia advisor will respond within two hours regarding <span id="confirm-residence" class="text-ink font-normal">your inquiry</span>.
+            </p>
+            <button
+              id="reset-inquiry-btn"
+              class="mt-4 inline-block text-[11px] uppercase tracking-[0.22em] text-gold-primary border-b border-[var(--gold-primary)] pb-1 hover:opacity-80"
+            >
+              Submit Another Request
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. REFINED FOOTER (WITH EXTRA BOTTOM PADDING FOR SWITCHER)
+       ========================================================= -->
+  <footer class="border-t hairline-border bg-bg theme-transition pb-32">
+    <div class="max-w-[1360px] mx-auto px-6 md:px-12 py-14 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-1.5 rounded-full gold-foil-bg"></span>
+        <span class="font-serif text-lg tracking-[0.26em] uppercase text-ink">Maison Aurelia</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-8 text-[11px] uppercase tracking-[0.2em] text-muted">
+        <a href="#residences" class="hover:text-ink transition-colors">Residences</a>
+        <a href="#journal" class="hover:text-ink transition-colors">The Journal</a>
+        <a href="#advisory" class="hover:text-ink transition-colors">Advisory</a>
+        <a href="#viewing" class="hover:text-ink transition-colors">Private Viewing</a>
+      </div>
+
+      <p class="text-[11px] tracking-[0.14em] text-muted">
+        &copy; 2026 Maison Aurelia. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       ARCHITECTURAL DOSSIER MODAL
+       ========================================================= -->
+  <div
+    id="dossier-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div
+      class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-bg border hairline-border rounded-sm shadow-2xl theme-transition"
+    >
+      <!-- Close Button -->
+      <button
+        id="close-modal-btn"
+        aria-label="Close Dossier"
+        class="absolute top-5 right-5 z-10 w-10 h-10 flex items-center justify-center glass-bar border hairline-border text-ink hover:border-[var(--gold-primary)] hover:text-gold-primary transition-colors rounded-sm"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Modal Hero Image -->
+      <div class="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden img-fallback relative">
+        <img id="modal-image" src="" alt="" class="w-full h-full object-cover" />
+        <div
+          class="absolute inset-0 pointer-events-none"
+          style="background: linear-gradient(180deg, transparent 35%, rgba(11,11,12,0.85) 100%);"
+        ></div>
+        <div class="absolute bottom-6 left-6 sm:left-10 right-6">
+          <p id="modal-location" class="text-[11px] uppercase tracking-[0.26em] text-[#E2C992] mb-1"></p>
+          <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl text-[#F4F1EA] font-light"></h3>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-10 space-y-8">
+        <!-- Specs Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-8 border-b hairline-border">
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.22em] text-muted mb-1">Offering Price</span>
+            <span id="modal-price" class="font-serif text-2xl text-ink"></span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.22em] text-muted mb-1">Floor / Lot</span>
+            <span id="modal-sqft" class="text-sm text-ink font-light"></span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.22em] text-muted mb-1">Configuration</span>
+            <span id="modal-config" class="text-sm text-ink font-light"></span>
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.22em] text-muted mb-1">Architect / Year</span>
+            <span id="modal-architect" class="text-sm text-ink font-light"></span>
+          </div>
+        </div>
+
+        <!-- Narrative & Key Features -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-7 space-y-4">
+            <h4 class="text-[11px] uppercase tracking-[0.24em] text-gold-primary">
+              Architectural Narrative
+            </h4>
+            <p id="modal-desc" class="text-sm text-muted font-light leading-relaxed"></p>
+          </div>
+          <div class="md:col-span-5 space-y-5">
+            <div>
+              <h4 class="text-[11px] uppercase tracking-[0.24em] text-gold-primary mb-3">
+                Key Features
+              </h4>
+              <ul id="modal-highlights" class="space-y-2.5 text-xs text-ink font-light"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Footer CTA -->
+        <div class="pt-6 border-t hairline-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-muted">
+            Confidential Dossier &bull; Maison Aurelia
+          </span>
+          <button
+            id="modal-inquire-btn"
+            class="px-8 py-3.5 gold-foil-bg text-[11px] uppercase tracking-[0.24em] font-medium rounded-sm"
+          >
+            Schedule Private Viewing
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LIVE CLIENT PALETTE SWITCHER (FIXED COLLAPSIBLE BOTTOM BAR)
+       ========================================================= -->
+  <aside
+    id="palette-switcher-bar"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-4xl glass-bar border hairline-border rounded-sm shadow-2xl theme-transition"
+  >
+    <!-- Top Compact Header / Theme Pills -->
+    <div class="px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="text-[10px] uppercase tracking-[0.24em] text-gold-primary font-medium whitespace-nowrap">
+          Gold &amp; Noble Neutrals
+        </span>
+        <span class="hidden sm:inline text-muted/40">|</span>
+        <span id="active-palette-name" class="text-xs text-ink font-light truncate">
+          Obsidian &amp; Brushed Gold
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Quick Theme Switcher Dots -->
+        <div id="palette-dots" class="flex items-center gap-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <button
+          id="toggle-palette-bar"
+          aria-label="Expand or Collapse Palette Swatches"
+          class="ml-1 p-1.5 text-muted hover:text-ink transition-colors border hairline-border rounded-sm"
+        >
+          <svg id="palette-chevron" class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Circular Swatch Row (Click to Copy Hex) -->
+    <div id="palette-details" class="px-4 sm:px-6 pb-3.5 pt-2.5 border-t hairline-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <span class="text-[10px] uppercase tracking-[0.2em] text-muted">
+        Click any swatch to copy hex:
+      </span>
+      <div id="active-hex-list" class="flex flex-wrap items-center gap-2.5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- Subtle Copy Toast Notification -->
+  <div
+    id="copy-toast"
+    class="fixed bottom-28 right-6 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 bg-surface border border-[var(--gold-primary)] text-ink px-4 py-2.5 text-[11px] uppercase tracking-[0.2em] rounded-sm shadow-xl"
+  >
+    Copied <span id="toast-hex" class="text-gold-primary font-medium"></span>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION DATA & INTERACTIVE LOGIC
+       ========================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+       1. GOLD & NOBLE NEUTRALS COLLECTION (4 LIVE THEMES)
+       --------------------------------------------------------- */
+    const PALETTES = [
+      {
+        id: 'obsidian-gold',
+        name: 'Obsidian & Brushed Gold',
+        mode: 'Dark',
+        vars: {
+          bg: '#0B0B0C',
+          bgGlass: 'rgba(11, 11, 12, 0.88)',
+          surface: '#161618',
+          goldPrimary: '#C8A96A',
+          goldHighlight: '#E2C992',
+          text: '#F4F1EA',
+          muted: '#9A9589',
+          borderHairline: 'rgba(200, 169, 106, 0.22)',
+          btnInk: '#0B0B0C',
+          modalBackdrop: 'rgba(8, 8, 9, 0.82)',
+        },
+        swatches: [
+          { label: 'Warm Obsidian', hex: '#0B0B0C' },
+          { label: 'Charcoal Slate', hex: '#161618' },
+          { label: 'Brushed Gold', hex: '#C8A96A' },
+          { label: 'Luminous Gilt', hex: '#E2C992' },
+          { label: 'Warm Ivory', hex: '#F4F1EA' },
+        ],
+      },
+      {
+        id: 'alabaster-brass',
+        name: 'Alabaster & Burnished Brass (Light)',
+        mode: 'Light',
+        vars: {
+          bg: '#F8F5F0',
+          bgGlass: 'rgba(248, 245, 240, 0.90)',
+          surface: '#EFEAE0',
+          goldPrimary: '#9E7632',
+          goldHighlight: '#C9A86A',
+          text: '#1B1917',
+          muted: '#6E665C',
+          borderHairline: 'rgba(158, 118, 50, 0.25)',
+          btnInk: '#F8F5F0',
+          modalBackdrop: 'rgba(27, 25, 23, 0.58)',
+        },
+        swatches: [
+          { label: 'Warm Alabaster', hex: '#F8F5F0' },
+          { label: 'Raw Linen', hex: '#EFEAE0' },
+          { label: 'Burnished Brass', hex: '#9E7632' },
+          { label: 'Champagne Gold', hex: '#C9A86A' },
+          { label: 'Espresso Ink', hex: '#1B1917' },
+        ],
+      },
+      {
+        id: 'imperial-emerald',
+        name: 'Imperial Emerald & Antique Gold',
+        mode: 'Dark',
+        vars: {
+          bg: '#0B1D17',
+          bgGlass: 'rgba(11, 29, 23, 0.88)',
+          surface: '#122B22',
+          goldPrimary: '#C5A059',
+          goldHighlight: '#E6CFA0',
+          text: '#F6F4EE',
+          muted: '#8FA39B',
+          borderHairline: 'rgba(197, 160, 89, 0.24)',
+          btnInk: '#0B1D17',
+          modalBackdrop: 'rgba(6, 16, 13, 0.82)',
+        },
+        swatches: [
+          { label: 'Imperial Emerald', hex: '#0B1D17' },
+          { label: 'Velvet Pine', hex: '#122B22' },
+          { label: 'Antique Gold', hex: '#C5A059' },
+          { label: 'Champagne Mist', hex: '#E6CFA0' },
+          { label: 'Parchment', hex: '#F6F4EE' },
+        ],
+      },
+      {
+        id: 'noir-espresso',
+        name: 'Noir Espresso & Liquid Bronze',
+        mode: 'Dark',
+        vars: {
+          bg: '#140F0C',
+          bgGlass: 'rgba(20, 15, 12, 0.88)',
+          surface: '#211914',
+          goldPrimary: '#B88B4A',
+          goldHighlight: '#DEC08A',
+          text: '#F5EFE6',
+          muted: '#A39485',
+          borderHairline: 'rgba(184, 139, 74, 0.24)',
+          btnInk: '#140F0C',
+          modalBackdrop: 'rgba(12, 9, 7, 0.82)',
+        },
+        swatches: [
+          { label: 'Roast Espresso', hex: '#140F0C' },
+          { label: 'Smoked Walnut', hex: '#211914' },
+          { label: 'Liquid Bronze', hex: '#B88B4A' },
+          { label: 'Warm Sand Gold', hex: '#DEC08A' },
+          { label: 'Soft Cream', hex: '#F5EFE6' },
+        ],
+      },
+    ];
+
+    /* ---------------------------------------------------------
+       2. CURATED PROPERTIES PORTFOLIO (6 RESIDENCES)
+       --------------------------------------------------------- */
+    const PROPERTIES = [
+      {
+        id: 'villa-aurelia',
+        code: '01',
+        title: 'Villa Aurelia',
+        location: 'Lake Como, Italy',
+        category: 'Private Villas',
+        price: '€32,000,000',
+        sqft: '12,600 Sq Ft / 2.4 Acres',
+        shortSqft: '12,600 Sq Ft',
+        beds: '7 Suites',
+        baths: '9 Baths',
+        architect: 'Studio Bellini',
+        year: '2025',
+        featuredHero: true,
+        shortDesc:
+          'A travertine and brushed-brass lakeside sanctuary suspended above cypress terraces with a private Riva boathouse.',
+        fullDesc:
+          'Carved into the western shore of Lake Como, Villa Aurelia unites classical Italian proportion with contemporary minimalism. Honed Roman travertine walls open onto cantilevered loggias, an infinity pool aligned with the Alpine horizon, and a private deep-water Riva boathouse.',
+        highlights: [
+          'Private deep-water Riva boathouse & lakeside promenade',
+          '80-foot honed travertine infinity pool overlooking the lake',
+          'Subterranean limestone spa, hammam & tasting cellar',
+          'Bespoke brushed-brass architectural millwork throughout',
+        ],
+        image:
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85',
+      },
+      {
+        id: 'alabaster-house',
+        code: '02',
+        title: 'The Alabaster House',
+        location: 'Beverly Hills, California',
+        category: 'Private Villas',
+        price: '$29,500,000',
+        sqft: '11,200 Sq Ft / 1.1 Acres',
+        shortSqft: '11,200 Sq Ft',
+        beds: '6 Suites',
+        baths: '8 Baths',
+        architect: 'Atelier Vance',
+        year: '2025',
+        featuredHero: true,
+        shortDesc:
+          'Warm limestone pavilions, fumed oak ceilings, and serene reflecting pools overlooking the canyon skyline.',
+        fullDesc:
+          'Positioned on a gated promontory above Beverly Hills, The Alabaster House is conceived as a series of sunlit architectural galleries. Disappearing bronze-framed glass walls dissolve the boundary between the main salon and a serene courtyard framed by century-old olive trees.',
+        highlights: [
+          'Museum-grade architectural lighting & art-wall engineering',
+          'Private 10-car subterranean collector gallery',
+          'Detached wellness pavilion with cold plunge & cedar sauna',
+          'Zero-edge reflecting pool & sunken limestone fire lounge',
+        ],
+        image:
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85',
+      },
+      {
+        id: 'penthouse-04',
+        code: '03',
+        title: 'Penthouse No. 04',
+        location: 'Mayfair, London',
+        category: 'Penthouses',
+        price: '£24,000,000',
+        sqft: '6,850 Sq Ft / 1,900 Terrace',
+        shortSqft: '6,850 Sq Ft',
+        beds: '4 Suites',
+        baths: '5 Baths',
+        architect: 'Harrow & Co.',
+        year: '2024',
+        featuredHero: true,
+        shortDesc:
+          'A duplex crown residence overlooking Hyde Park, tailored in Portland stone, smoked walnut, and antique brass.',
+        fullDesc:
+          'Occupying the top two floors of a Grade II-listed Mayfair address, Penthouse No. 04 pairs heritage volume with whisper-quiet modern engineering. A private landscaped roof terrace offers uninterrupted views across Hyde Park and central London.',
+        highlights: [
+          'Direct private lift access into a double-height marble foyer',
+          '1,900 sq ft landscaped sky terrace with outdoor fireplace',
+          'Bespoke walnut library & temperature-controlled wine room',
+          '24-hour white-glove concierge & private valet vault',
+        ],
+        image:
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85',
+      },
+      {
+        id: 'cap-ferrat-pavilion',
+        code: '04',
+        title: 'Cap Ferrat Pavilion',
+        location: 'French Riviera, France',
+        category: 'Coastal Estates',
+        price: '€38,500,000',
+        sqft: '10,400 Sq Ft / 1.8 Acres',
+        shortSqft: '10,400 Sq Ft',
+        beds: '6 Suites',
+        baths: '7 Baths',
+        architect: 'Studio Moreau',
+        year: '2025',
+        featuredHero: true,
+        shortDesc:
+          'Sculptural coastal modernism perched above the Mediterranean, framed by umbrella pines and sea-level terraces.',
+        fullDesc:
+          'Commanding 180-degree views of the Mediterranean Sea, Cap Ferrat Pavilion balances crisp horizontal cantilevers with warm, sun-bleached limestone. Private stone steps descend directly through fragrant pine gardens to a secluded sea-level swimming platform.',
+        highlights: [
+          'Direct private sea access & Mediterranean mooring',
+          'Heated 25-meter saltwater lap pool & summer kitchen',
+          'Panoramic primary suite with wraparound travertine deck',
+          'Independent two-bedroom guest villa & staff quarters',
+        ],
+        image:
+          'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=85',
+      },
+      {
+        id: 'gilt-loft',
+        code: '05',
+        title: 'The Gilt Loft',
+        location: 'Tribeca, New York',
+        category: 'Penthouses',
+        price: '$21,800,000',
+        sqft: '6,100 Sq Ft / 1,400 Terrace',
+        shortSqft: '6,100 Sq Ft',
+        beds: '4 Suites',
+        baths: '5 Baths',
+        architect: 'Kengo & Partners',
+        year: '2024',
+        featuredHero: false,
+        shortDesc:
+          'A full-floor architectural loft uniting 19th-century cast-iron proportions with hand-patinated bronze joinery.',
+        fullDesc:
+          'Flooded with southern light through eleven arched windows, The Gilt Loft reimagines classic Tribeca industrial heritage as an intimate, gallery-caliber residence. Wide-plank smoked oak floors and custom bronze screens define fluid living and entertaining salons.',
+        highlights: [
+          'Keyed-elevator entry & 14-foot beamed ceilings',
+          'Private landscaped rooftop loggia with Hudson River views',
+          'Custom brass & Nero Marquina chef’s kitchen',
+          'Acoustic-engineered private screening & listening room',
+        ],
+        image:
+          'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=85',
+      },
+      {
+        id: 'villa-solis',
+        code: '06',
+        title: 'Villa Solis',
+        location: 'Mallorca, Spain',
+        category: 'Coastal Estates',
+        price: '€18,900,000',
+        sqft: '8,400 Sq Ft / 3.2 Acres',
+        shortSqft: '8,400 Sq Ft',
+        beds: '5 Suites',
+        baths: '6 Baths',
+        architect: 'Atelier Solis',
+        year: '2024',
+        featuredHero: false,
+        shortDesc:
+          'Dry-stacked Marés stone and warm timber shutters nestled above the cliffs of Deià with endless Balearic sunsets.',
+        fullDesc:
+          'Set within a protected coastal enclave in Mallorca, Villa Solis honors Balearic craft through a serene minimalist lens. Hand-finished lime plaster, local sandstone, and burnished bronze hardware create a timeless retreat between mountain and sea.',
+        highlights: [
+          'Panoramic sunset terraces overlooking the Balearic Sea',
+          'Infinity pool carved directly into coastal limestone',
+          'Private olive grove, tennis court & guest casita',
+          'Solar-integrated geothermal climate & water systems',
+        ],
+        image:
+          'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=85',
+      },
+    ];
+
+    /* ---------------------------------------------------------
+       3. STATE & INITIALIZATION
+       --------------------------------------------------------- */
+    let activePaletteIndex = 0;
+    let activeHeroIndex = 0;
+    let activeFilter = 'All';
+    let activeModalProperty = null;
+    let isPaletteExpanded = true;
+
+    const heroResidences = PROPERTIES.filter((p) => p.featuredHero);
+
+    /* ---------------------------------------------------------
+       4. PALETTE SWITCHER LOGIC (WITH LIGHT-MODE SUPPORT)
+       --------------------------------------------------------- */
+    function applyPalette(index) {
+      activePaletteIndex = index;
+      const palette = PALETTES[index];
+      const root = document.documentElement;
+
+      root.style.setProperty('--bg', palette.vars.bg);
+      root.style.setProperty('--bg-glass', palette.vars.bgGlass);
+      root.style.setProperty('--surface', palette.vars.surface);
+      root.style.setProperty('--gold-primary', palette.vars.goldPrimary);
+      root.style.setProperty('--gold-highlight', palette.vars.goldHighlight);
+      root.style.setProperty('--text', palette.vars.text);
+      root.style.setProperty('--muted', palette.vars.muted);
+      root.style.setProperty('--border-hairline', palette.vars.borderHairline);
+      root.style.setProperty('--btn-ink', palette.vars.btnInk);
+      root.style.setProperty('--modal-backdrop', palette.vars.modalBackdrop);
+
+      document.getElementById('active-palette-name').textContent = palette.name;
+      renderPaletteDots();
+      renderActiveHexList(palette);
+    }
+
+    function renderPaletteDots() {
+      const container = document.getElementById('palette-dots');
+      container.innerHTML = '';
+
+      PALETTES.forEach((p, idx) => {
+        const isActive = idx === activePaletteIndex;
+        const btn = document.createElement('button');
+        btn.title = p.name;
+        btn.setAttribute('aria-label', `Switch to ${p.name}`);
+        btn.className = `relative flex items-center p-1 rounded-full border transition-all duration-300 ${
+          isActive
+            ? 'border-[var(--gold-primary)] scale-110 shadow-sm'
+            : 'border-transparent opacity-70 hover:opacity-100'
+        }`;
+        btn.innerHTML = `
+          <span class="w-3.5 h-3.5 rounded-full" style="background:${p.vars.bg}; border: 1px solid ${p.vars.goldPrimary};"></span>
+          <span class="w-3.5 h-3.5 rounded-full -ml-1.5" style="background:${p.vars.goldPrimary};"></span>
+        `;
+        btn.addEventListener('click', () => applyPalette(idx));
+        container.appendChild(btn);
+      });
+    }
+
+    function renderActiveHexList(palette) {
+      const container = document.getElementById('active-hex-list');
+      container.innerHTML = '';
+
+      palette.swatches.forEach((swatch) => {
+        const btn = document.createElement('button');
+        btn.className =
+          'inline-flex items-center gap-2 px-2.5 py-1 rounded-full border hairline-border hover:border-[var(--gold-primary)] transition-colors text-[10px] tracking-[0.12em] text-ink';
+        btn.title = `Copy ${swatch.label} (${swatch.hex})`;
+        btn.innerHTML = `
+          <span class="w-3 h-3 rounded-full border border-black/20 shadow-inner" style="background:${swatch.hex}"></span>
+          <span>${swatch.hex}</span>
+        `;
+        btn.addEventListener('click', () => copyHexCode(swatch.hex));
+        container.appendChild(btn);
+      });
+    }
+
+    function copyHexCode(hex) {
+      // Reliable clipboard copy for iframe environments
+      const tempInput = document.createElement('textarea');
+      tempInput.value = hex;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        // Silent fallback
+      }
+      document.body.removeChild(tempInput);
+
+      const toast = document.getElementById('copy-toast');
+      document.getElementById('toast-hex').textContent = hex;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    /* ---------------------------------------------------------
+       5. HERO 01 / 02 / 03 / 04 RESIDENCE SELECTOR
+       --------------------------------------------------------- */
+    function renderHeroSwitcher() {
+      const container = document.getElementById('hero-switcher');
+      container.innerHTML = '';
+
+      heroResidences.forEach((prop, idx) => {
+        const isActive = idx === activeHeroIndex;
+        const btn = document.createElement('button');
+        btn.className = 'group flex flex-col items-start gap-1.5 text-left';
+        btn.innerHTML = `
+          <span class="text-xs tracking-[0.24em] transition-colors duration-300 ${
+            isActive ? 'text-ink font-medium' : 'text-muted group-hover:text-ink'
+          }">${prop.code}</span>
+          <span class="block h-[2px] transition-all duration-500 rounded-full ${
+            isActive ? 'w-10 gold-foil-line' : 'w-4 bg-[var(--border-hairline)] group-hover:w-7'
+          }"></span>
+        `;
+        btn.addEventListener('click', () => updateHero(idx));
+        container.appendChild(btn);
+      });
+    }
+
+    function updateHero(index) {
+      if (index === activeHeroIndex && document.getElementById('hero-title').textContent === heroResidences[index].title) {
+        return;
+      }
+      activeHeroIndex = index;
+      const prop = heroResidences[index];
+
+      const textEl = document.getElementById('hero-text-container');
+      const imgEl = document.getElementById('hero-image');
+      const metaEl = document.getElementById('hero-meta-box');
+
+      textEl.style.opacity = '0';
+      imgEl.style.opacity = '0.2';
+      metaEl.style.opacity = '0';
+
+      setTimeout(() => {
+        document.getElementById('hero-location').textContent = prop.location;
+        document.getElementById('hero-title').textContent = prop.title;
+        document.getElementById('hero-desc').textContent = prop.shortDesc;
+        document.getElementById('hero-price').textContent = prop.price;
+        document.getElementById('hero-sqft').textContent = prop.shortSqft;
+        document.getElementById('hero-beds').textContent = prop.beds;
+        document.getElementById('hero-architect').textContent = prop.architect;
+        document.getElementById('hero-year').textContent = prop.year;
+
+        imgEl.src = prop.image;
+        imgEl.alt = prop.title;
+
+        textEl.style.opacity = '1';
+        imgEl.style.opacity = '1';
+        metaEl.style.opacity = '1';
+      }, 240);
+
+      renderHeroSwitcher();
+    }
+
+    /* ---------------------------------------------------------
+       6. ALTERNATING 60/40 CURATED RESIDENCES LOOKBOOK
+       --------------------------------------------------------- */
+    function renderResidencesGrid() {
+      const grid = document.getElementById('residences-grid');
+      grid.innerHTML = '';
+
+      const filtered =
+        activeFilter === 'All'
+          ? PROPERTIES
+          : PROPERTIES.filter((p) => p.category === activeFilter);
+
+      filtered.forEach((prop, idx) => {
+        // Alternating 60/40 (7/5 then 5/7) editorial rhythm on desktop
+        let colSpanClass = 'md:col-span-6';
+        let aspectClass = 'aspect-[4/3]';
+
+        if (activeFilter === 'All') {
+          const rowIndex = Math.floor(idx / 2);
+          const isLeft = idx % 2 === 0;
+          const isWide = (rowIndex % 2 === 0 && isLeft) || (rowIndex % 2 === 1 && !isLeft);
+
+          if (isWide) {
+            colSpanClass = 'md:col-span-7';
+            aspectClass = 'aspect-[16/10]';
+          } else {
+            colSpanClass = 'md:col-span-5';
+            aspectClass = 'aspect-[4/3] md:aspect-[11/10]';
+          }
+        }
+
+        const card = document.createElement('article');
+        card.className = `${colSpanClass} group cursor-pointer flex flex-col`;
+        card.innerHTML = `
+          <div class="relative ${aspectClass} w-full overflow-hidden img-fallback border hairline-border rounded-sm mb-5">
+            <img
+              src="${prop.image}"
+              alt="${prop.title}"
+              loading="lazy"
+              class="w-full h-full object-cover editorial-img"
+              onerror="this.style.opacity='0'"
+            />
+            <div class="absolute top-4 left-4 glass-bar border hairline-border px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-ink rounded-sm">
+              ${prop.category}
+            </div>
+          </div>
+
+          <div class="flex items-start justify-between gap-4 pb-3.5 border-b hairline-border">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.24em] text-gold-primary mb-1">
+                ${prop.location}
+              </p>
+              <h3 class="font-serif text-2xl sm:text-3xl font-light text-ink group-hover:text-gold-primary transition-colors duration-300">
+                ${prop.title}
+              </h3>
+            </div>
+            <p class="font-serif text-xl sm:text-2xl text-ink font-light whitespace-nowrap pt-4">
+              ${prop.price}
+            </p>
+          </div>
+
+          <div class="pt-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-muted font-light">
+            <span>${prop.beds} &bull; ${prop.baths} &bull; ${prop.shortSqft}</span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-ink group-hover:text-gold-primary transition-colors font-medium">
+              View Architectural Dossier &rarr;
+            </span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openDossierModal(prop));
+        grid.appendChild(card);
+      });
+    }
+
+    /* ---------------------------------------------------------
+       7. ARCHITECTURAL DOSSIER MODAL
+       --------------------------------------------------------- */
+    function openDossierModal(prop) {
+      activeModalProperty = prop;
+      document.getElementById('modal-image').src = prop.image;
+      document.getElementById('modal-image').alt = prop.title;
+      document.getElementById('modal-location').textContent = prop.location;
+      document.getElementById('modal-title').textContent = prop.title;
+      document.getElementById('modal-price').textContent = prop.price;
+      document.getElementById('modal-sqft').textContent = prop.sqft;
+      document.getElementById('modal-config').textContent = `${prop.beds} / ${prop.baths}`;
+      document.getElementById('modal-architect').textContent = `${prop.architect} • ${prop.year}`;
+      document.getElementById('modal-desc').textContent = prop.fullDesc;
+
+      const highlightsEl = document.getElementById('modal-highlights');
+      highlightsEl.innerHTML = prop.highlights
+        .map(
+          (item) =>
+            `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full gold-foil-bg mt-1.5 shrink-0"></span><span>${item}</span></li>`
+        )
+        .join('');
+
+      const modal = document.getElementById('dossier-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDossierModal() {
+      const modal = document.getElementById('dossier-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /* ---------------------------------------------------------
+       8. EVENT LISTENERS
+       --------------------------------------------------------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      applyPalette(0);
+      renderHeroSwitcher();
+      renderResidencesGrid();
+
+      // Header scroll elevation
+      const header = document.getElementById('main-header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+          header.classList.add('glass-bar', 'hairline-border');
+          header.classList.remove('border-transparent');
+        } else {
+          header.classList.remove('glass-bar', 'hairline-border');
+          header.classList.add('border-transparent');
+        }
+      });
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Hero CTA
+      document.getElementById('hero-dossier-btn').addEventListener('click', () => {
+        openDossierModal(heroResidences[activeHeroIndex]);
+      });
+
+      // Filter pills
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('border-[var(--gold-primary)]', 'gold-foil-bg', 'font-medium');
+            b.classList.add('hairline-border', 'text-muted');
+          });
+          btn.classList.add('border-[var(--gold-primary)]', 'gold-foil-bg', 'font-medium');
+          btn.classList.remove('hairline-border', 'text-muted');
+          renderResidencesGrid();
+        });
+      });
+
+      // Modal close & Schedule Viewing pre-fill
+      document.getElementById('close-modal-btn').addEventListener('click', closeDossierModal);
+      document.getElementById('dossier-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'dossier-modal') closeDossierModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDossierModal();
+      });
+
+      document.getElementById('modal-inquire-btn').addEventListener('click', () => {
+        if (activeModalProperty) {
+          const select = document.getElementById('preferred-residence');
+          for (let i = 0; i < select.options.length; i++) {
+            if (select.options[i].value.includes(activeModalProperty.title)) {
+              select.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        closeDossierModal();
+        document.getElementById('viewing').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Collapsible Palette Bar
+      document.getElementById('toggle-palette-bar').addEventListener('click', () => {
+        isPaletteExpanded = !isPaletteExpanded;
+        const details = document.getElementById('palette-details');
+        const chevron = document.getElementById('palette-chevron');
+        details.classList.toggle('hidden', !isPaletteExpanded);
+        chevron.style.transform = isPaletteExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+
+      // Inquiry Form Submission
+      const form = document.getElementById('inquiry-form');
+      const confirmation = document.getElementById('inquiry-confirmation');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('client-name').value.trim();
+        const residence = document.getElementById('preferred-residence').value;
+
+        document.getElementById('confirm-name').textContent = name || 'Client';
+        document.getElementById('confirm-residence').textContent = residence;
+
+        form.classList.add('hidden');
+        confirmation.classList.remove('hidden');
+      });
+
+      document.getElementById('reset-inquiry-btn').addEventListener('click', () => {
+        form.reset();
+        confirmation.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
